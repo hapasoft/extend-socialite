@@ -1,9 +1,14 @@
 {
     "name": "hapasoft/extend-socialite",
-    "description": "It it the extended version of laravel socialite.",
+    "description": "An extended version of Laravel Socialite: get users from an access token (for APIs and mobile apps) and Sign in with Apple.",
     "keywords": [
         "hapasoft",
-        "extend-socialite"
+        "extend-socialite",
+        "laravel",
+        "socialite",
+        "oauth",
+        "sign in with apple",
+        "apple login"
     ],
     "homepage": "https://github.com/hapasoft/extend-socialite",
     "license": "MIT",
@@ -17,11 +22,12 @@
     ],
     "require": {
         "php": "^8.1",
+        "firebase/php-jwt": "^6.4|^7.0",
         "laravel/socialite": "^5.16"
     },
     "require-dev": {
-        "orchestra/testbench": "^6.0",
-        "phpunit/phpunit": "^9.0"
+        "orchestra/testbench": "^6.0|^7.0|^8.0|^9.0|^10.0",
+        "phpunit/phpunit": "^9.0|^10.0|^11.0"
     },
     "autoload": {
         "psr-4": {
@@ -44,7 +50,7 @@
     "prefer-stable": true,
     "extra": {
         "branch-alias": {
-            "master": "1.0-dev"
+            "master": "1.x-dev"
         },
         "laravel": {
             "providers": [

@@ -2,6 +2,7 @@
 
 namespace Hapasoft\ExtendSocialite;
 
+use Hapasoft\ExtendSocialite\Providers\ExtendAppleProvider;
 use Hapasoft\ExtendSocialite\Providers\ExtendFacebookProvider;
 use Hapasoft\ExtendSocialite\Providers\ExtendGithubProvider;
 use Hapasoft\ExtendSocialite\Providers\ExtendGoogleProvider;
@@ -122,6 +123,19 @@ class ExtendSocialiteServiceProvider extends ServiceProvider
                 $config['client_secret'],
                 $config['redirect']
             );
+        });
+
+        $socialite->extend('apple', function ($app) {
+            $config = $app['config']['services.apple'];
+            if (empty($config['client_id'])) {
+                throw new \InvalidArgumentException('The apple client_id must be set on services config.');
+            }
+            return (new ExtendAppleProvider(
+                $app['request'],
+                $config['client_id'],
+                $config['client_secret'] ?? null,
+                $config['redirect'] ?? null
+            ))->setAppleConfig($config);
         });
     }
 
